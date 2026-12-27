@@ -1,0 +1,117 @@
+# Example promptreceipts PR comment pipeline for GitHub Actions.
+#
+# Copy-and-own example; NOT installed or managed by `promptreceipts init`.
+# Copy this file to .github/workflows/promptreceipts-pr-comment.yml and copy
+# upsert-pr-comment.py to .github/promptreceipts/upsert-pr-comment.py (or
+# update PROMPTRECEIPTS_COMMENT_SCRIPT below).
+# Upstream source: promptreceipts examples/ (record the commit/tag you copied here: 3d62113).
+# See examples/README.md for prerequisites, the copy-and-own contract, checking
+# for upstream example updates and manual test steps.
+
+name: promptreceipts PR comment
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: promptreceipts-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  promptreceipts-comment:
+    runs-on: ubuntu-latest
+    env:
+      PROMPTRECEIPTS_BIN: bin/promptreceipts
+      PROMPTRECEIPTS_COMMENT_SCRIPT: .github/promptreceipts/upsert-pr-comment.py
+    steps:
+      - name: Check out full history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Locate promptreceipts binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin="${PROMPTRECEIPTS_BIN:-promptreceipts}"
+          if [ -x "$bin" ] || command -v "$bin" >/dev/null 2>&1; then
+            echo "Using promptreceipts binary: $bin"
+          else
+            echo "::error::promptreceipts binary '$bin' not found. Provision a pinned promptreceipts binary on PATH (build from source or install a pinned release) or set PROMPTRECEIPTS_BIN."
+            exit 1
+          fi
+
+      - name: Fetch promptreceipts notes ref explicitly
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+
+          # Notes do not travel with normal branch fetches; CI clones would
+          # otherwise silently report "no log". Fetch refs/notes/promptreceipts
+          # explicitly. ls-remote exit code 2 means the remote has no notes ref
+          # yet: continue and let the review table show the missing-log notice.
+          set +e
+          git ls-remote --exit-code origin refs/notes/promptreceipts >/dev/null 2>&1
+          lookup=$?
+          set -e
+          if [ "$lookup" -eq 0 ]; then
+            git fetch --no-tags --force origin "+refs/notes/promptreceipts:refs/notes/promptreceipts"
+            echo "Fetched refs/notes/promptreceipts from origin."
+          elif [ "$lookup" -eq 2 ]; then
+            echo "No refs/notes/promptreceipts ref on origin yet; the review table will show the missing-log notice."
+          else
+            echo "::warning::git ls-remote for refs/notes/promptreceipts failed (exit $lookup); continuing without fetched notes."
+          fi
+
+      - name: Compute PR commit range deterministically
+        shell: bash
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          for sha in "$PR_BASE_SHA" "$PR_HEAD_SHA"; do
+            if ! git cat-file -e "${sha}^{commit}" 2>/dev/null; then
+              echo "::error::PR commit $sha is not available in this checkout; keep fetch-depth: 0."
+              exit 1
+            fi
+          done
+          base="$(git merge-base "$PR_BASE_SHA" "$PR_HEAD_SHA")"
+          range="${base}..${PR_HEAD_SHA}"
+          echo "PR commit range: $range"
+          echo "PR_RANGE=$range" >> "$GITHUB_ENV"
+
+      - name: Render prompt/model review table
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin="${PROMPTRECEIPTS_BIN:-promptreceipts}"
+          work="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/promptreceipts-pr-comment"
+          mkdir -p "$work"
+
+          # extract reports log state (present | empty | missing) as deterministic JSON.
+          "$bin" extract "$PR_RANGE" > "$work/extract.json"
+          # review-table reads the same log. No acceptance criteria or verdict
+          # flags are passed: pipelines never invent criteria and the review is
+          # advisory only. Findings identify type/location and never quote secrets.
+          "$bin" review-table "$PR_RANGE" > "$work/body.md"
+          echo "PROMPTRECEIPTS_WORK=$work" >> "$GITHUB_ENV"
+
+      - name: Create or update the single PR comment
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_API_URL: ${{ github.api_url }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          python3 "${PROMPTRECEIPTS_COMMENT_SCRIPT:-.github/promptreceipts/upsert-pr-comment.py}" \
+            --extract-json "$PROMPTRECEIPTS_WORK/extract.json" \
+            --body-file "$PROMPTRECEIPTS_WORK/body.md"
