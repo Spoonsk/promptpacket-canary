@@ -1,0 +1,1 @@
+{"entries":[{"schemaVersion":"promptreceipts-log/0.1","entryId":"canary-e1","conversation":{"source":"opencode","id":"ses_canary_present_0001"},"sequence":1,"timestamp":"2026-12-27T00:00:00Z","prompt":"Add synthetic canary example using [REDACTED:api-key]","model":{"name":"Synthetic Canary Model","version":"1.0","rawId":"synthetic-canary-1.0"}}]}
