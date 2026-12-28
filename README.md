@@ -1,19 +1,19 @@
-# promptreceipts canary
+# PromptPacket canary
 
 Public synthetic-only canary/test repository for the copy-and-own **GitHub
-Actions** example pipeline from `Spoonsk/promptreceipts` (`examples/github-actions/`,
-copied from upstream main `3d62113`).
+Actions** example pipeline from `Spoonsk/promptpacket` (`examples/github-actions/`,
+copied from upstream main `6c1cbb1512df20a546bfb94cccdd71487612ee31`).
 
 The repository started private, but GitHub Actions on private repositories was
 blocked by account billing; it was switched to public because it contains only
 synthetic redacted data and no real prompts or credentials.
 
-- `.github/workflows/promptreceipts-pr-comment.yml` and
-  `.github/promptreceipts/upsert-pr-comment.py` are copies of the example files,
-  adapted only for the provisioned Linux binary path (`PROMPTRECEIPTS_BIN:
-  bin/promptreceipts`) and upstream-source header note.
-- `bin/promptreceipts` is a Linux/amd64 static build of the cli at `3d62113`.
-- All test commits and `refs/notes/promptreceipts` notes contain synthetic,
+- `.github/workflows/promptpacket-pr-comment.yml` and
+  `.github/promptpacket/upsert-pr-comment.py` are copies of the example files,
+  adapted only for the provisioned Linux binary path (`PROMPTPACKET_BIN:
+  bin/promptpacket`) and upstream-source header note.
+- `bin/promptpacket` is a Linux/amd64 static build of the cli at `6c1cbb1512df20a546bfb94cccdd71487612ee31`.
+- All test commits and `refs/notes/promptpacket` notes contain synthetic,
   already-redacted entries only. Never add real prompts or credentials here.
 
 ## Verified live runs (2026-12-27)
