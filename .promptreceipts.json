@@ -1,0 +1,14 @@
+{
+  "orgRules": {
+    "source": "https://github.com/Spoonsk/promptreceipts-canary-org-rules.git",
+    "path": "rules.json",
+    "commit": "81d2311cf14a91633007a177d078d7c0e7437387",
+    "sha256": "sha256:218ce39e3c51d52e9eaf46d946a9a4886cb306b35f4ac04fe95e6bdcf89eb351"
+  },
+  "publicRepoAcknowledgment": {
+    "acknowledged": true,
+    "repository": "Spoonsk/promptreceipts-canary",
+    "risk": "This is a public repository (or its visibility could not be determined): anyone who can read this repository can read the redacted prompts stored in its git notes. Redaction reduces the risk of leaking secrets, but it does not eliminate it."
+  },
+  "reviewSkill": false
+}
