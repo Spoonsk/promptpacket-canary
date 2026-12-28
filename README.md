@@ -2,7 +2,7 @@
 
 Public synthetic-only canary/test repository for the copy-and-own **GitHub
 Actions** example pipeline from `Spoonsk/promptpacket` (`examples/github-actions/`,
-copied from upstream main `6c1cbb1512df20a546bfb94cccdd71487612ee31`).
+copied from upstream main `23c816d0a8e93ec1bd3ac80dc15a2527628acded`).
 
 The repository started private, but GitHub Actions on private repositories was
 blocked by account billing; it was switched to public because it contains only
@@ -12,7 +12,7 @@ synthetic redacted data and no real prompts or credentials.
   `.github/promptpacket/upsert-pr-comment.py` are copies of the example files,
   adapted only for the provisioned Linux binary path (`PROMPTPACKET_BIN:
   bin/promptpacket`) and upstream-source header note.
-- `bin/promptpacket` is a Linux/amd64 static build of the cli at `6c1cbb1512df20a546bfb94cccdd71487612ee31`.
+- `bin/promptpacket` is a Linux/amd64 static build of the cli at `23c816d0a8e93ec1bd3ac80dc15a2527628acded`.
 - All test commits and `refs/notes/promptpacket` notes contain synthetic,
   already-redacted entries only. Never add real prompts or credentials here.
 
