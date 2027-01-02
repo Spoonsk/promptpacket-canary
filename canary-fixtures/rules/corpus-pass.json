@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "id": "canary-rules/low-entropy-token/pass-case",
+      "category": "canary-rules/low-entropy-token",
+      "description": "Synthetic low-entropy marker that only the canary repo rules fixture redacts as token.",
+      "prompt": "Synthetic fake canary corpus prompt: use CANARYRULE_FAKEAAAAAAAA for the synthetic rule test.",
+      "expectedPlaceholders": { "token": 1 },
+      "syntheticSecrets": ["CANARYRULE_FAKEAAAAAAAA"]
+    },
+    {
+      "id": "api-keys/canary-example-case",
+      "category": "api-keys/example",
+      "description": "Built-in provider api-key shape included so the corpus exercises the built-in stack too.",
+      "prompt": "Synthetic fake canary API call using sk-CORPUSfakekey000000000000000000000000 for the demo.",
+      "expectedPlaceholders": { "api-key": 1 },
+      "syntheticSecrets": ["sk-CORPUSfakekey000000000000000000000000"]
+    },
+    {
+      "id": "near-misses/uuid/canary-example-case",
+      "category": "near-misses/uuid",
+      "description": "Synthetic near-miss; over-redaction is acceptable loss and never fails this corpus.",
+      "prompt": "Example request id 3f2a9c4e-7b1d-4e8a-9c2f-6a0d1e3b5c7f is public synthetic canary data.",
+      "acceptableLoss": true
+    }
+  ]
+}

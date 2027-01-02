@@ -1,0 +1,3 @@
+Synthetic fake canary sample with the low-entropy rule-only marker CANARYRULE_FAKEAAAAAAAA in it.
+Synthetic fake canary sample with the higher-entropy marker CANARYRULE_FAKE1234567890AZ in it.
+Synthetic fake canary sample with no sensitive marker at all (never real data).

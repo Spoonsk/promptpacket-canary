@@ -1,0 +1,41 @@
+{
+  "entries": [
+    {
+      "schemaVersion": "promptpacket-log/0.2",
+      "entryId": "canary-entry-multiline",
+      "conversation": {
+        "source": "opencode",
+        "id": "ses_canary1"
+      },
+      "sequence": 1,
+      "timestamp": "2027-01-02T00:00:00.000Z",
+      "prompt": "CANARY-FIXTURE-MULTILINE-HUMAN-LINE-1 synthetic fake line one (never real data)\nCANARY-FIXTURE-MULTILINE-HUMAN-LINE-2 synthetic fake line two with a literal <br> tag marker CANARY-FIXTURE-LITERAL-BR (never real data)\nCANARY-FIXTURE-MULTILINE-HUMAN-LINE-3 synthetic fake line three (never real data)",
+      "model": {
+        "name": "Synthetic Canary Model",
+        "version": "0.1",
+        "rawId": "synthetic/canary-model"
+      },
+      "promptOrigin": "human",
+      "timestampBasis": "prompt"
+    },
+    {
+      "schemaVersion": "promptpacket-log/0.2",
+      "entryId": "canary-entry-orchestrator",
+      "conversation": {
+        "source": "opencode",
+        "id": "ses_canary2",
+        "parentId": "ses_canary1"
+      },
+      "sequence": 1,
+      "timestamp": "2027-01-02T00:00:01.000Z",
+      "prompt": "CANARY-FIXTURE-ORCHESTRATOR synthetic fake orchestrator prompt for a direct child session (never real data)",
+      "model": {
+        "name": "Synthetic Canary Model",
+        "version": "0.1",
+        "rawId": "synthetic/canary-model"
+      },
+      "promptOrigin": "orchestrator",
+      "timestampBasis": "prompt"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"type":"user.message","data":{"turnId":"0"}}
+{"type":"assistant.message","data":{"turnId":"0","reasoningText":"CANARY-CAPTURE-COPILOTCLI-REASONING synthetic fake reasoning tail line one."}}
+this line is intentionally malformed synthetic JSONL for the canary capture fixture

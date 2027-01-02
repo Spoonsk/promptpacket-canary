@@ -1,0 +1,2 @@
+{"type":"user","uuid":"canary-claude-user-malformed-1","sessionId":"ses_canary_claude_malformed","timestamp":"@NOW_ISO@","cwd":"@REPO_ROOT@","message":{"role":"user","content":"CANARY-CAPTURE-CLAUDECODE-MALFORMED synthetic fake Claude Code prompt before the malformed record (never real data)"}}
+{"type":"user","uuid":"canary-claude-user-malformed-2","sessionId":"ses_canary_claude_malformed","timestamp":"@NOW_ISO@","message":

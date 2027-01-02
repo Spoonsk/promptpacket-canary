@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "schemaVersion": "promptpacket-log/0.2",
+      "entryId": "canary-entry-second-commit",
+      "conversation": {
+        "source": "opencode",
+        "id": "ses_canary1"
+      },
+      "sequence": 2,
+      "timestamp": "2027-01-02T00:00:02.000Z",
+      "prompt": "CANARY-FIXTURE-SECOND-COMMIT synthetic fake second-commit prompt for the same canary PR (never real data)",
+      "model": {
+        "name": "Synthetic Canary Model",
+        "version": "0.1",
+        "rawId": "synthetic/canary-model"
+      },
+      "promptOrigin": "human",
+      "timestampBasis": "prompt"
+    }
+  ]
+}

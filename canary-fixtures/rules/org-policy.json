@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "promptpacket-policy/0.1",
+  "settings": {
+    "orchestratorPromptCapture": { "forced": false },
+    "reasoningTailLength": { "min": 180, "max": 2000 },
+    "reviewCriteria": { "required": "Synthetic fake canary policy baseline: keep tests and secret handling intact (never real data)." }
+  }
+}

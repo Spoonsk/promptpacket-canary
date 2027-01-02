@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "id": "canary-rules/intentional-fail-case",
+      "category": "canary-rules/fail-intentional",
+      "description": "Synthetic marker that no built-in or canary repo rule redacts: this fixture must make rules test --corpus exit non-zero.",
+      "prompt": "Synthetic fake canary corpus prompt: use CANARYRULEMISS_FAKEAAAAAAAA so nothing redacts it (never real data).",
+      "expectedPlaceholders": { "token": 1 },
+      "syntheticSecrets": ["CANARYRULEMISS_FAKEAAAAAAAA"]
+    }
+  ]
+}

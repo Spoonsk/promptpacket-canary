@@ -1,0 +1,12 @@
+{
+  "reviewSkill": false,
+  "settings": {
+    "orchestratorPromptCapture": true
+  },
+  "orchestratorCaptureRules": [
+    {
+      "source": "opencode",
+      "sessionId": "ses_canary_orch_child"
+    }
+  ]
+}

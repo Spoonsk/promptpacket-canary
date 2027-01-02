@@ -1,0 +1,83 @@
+{
+  "description": "Synthetic OpenCode capture-provider seed: one human session and one direct child session (matching the orchestrator opt-in config fixture). Placeholders @REPO_ROOT@, @NOW_MS@ and @NOW_ISO@ are rewritten by build_capture_fixtures.py at runtime. Never real prompts or credentials.",
+  "sessions": [
+    {
+      "id": "ses_canary_capture",
+      "parentId": null,
+      "directory": "@REPO_ROOT@",
+      "title": "Synthetic canary human OpenCode session",
+      "version": "2.4.3",
+      "model": "{\"id\":\"synthetic/canary-model\",\"providerID\":\"synthetic\"}",
+      "timeCreated": "@NOW_MS@",
+      "timeUpdated": "@NOW_MS@"
+    },
+    {
+      "id": "ses_canary_orch_child",
+      "parentId": "ses_canary_capture",
+      "directory": "@REPO_ROOT@",
+      "title": "Synthetic canary direct child OpenCode session",
+      "version": "2.4.3",
+      "model": "{\"id\":\"synthetic/canary-model\",\"providerID\":\"synthetic\"}",
+      "timeCreated": "@NOW_MS@",
+      "timeUpdated": "@NOW_MS@"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg_canary_opencode_human_1",
+      "sessionId": "ses_canary_capture",
+      "type": "user",
+      "seq": 1,
+      "timeCreated": "@NOW_MS@",
+      "timeUpdated": "@NOW_MS@",
+      "data": {
+        "time": { "created": "@NOW_MS@" },
+        "text": "CANARY-CAPTURE-OPENCODE synthetic fake human prompt with a fake provider key sk-CORPUSfakeCORPUSfake (never real data)"
+      }
+    },
+    {
+      "id": "msg_canary_opencode_human_1_a",
+      "sessionId": "ses_canary_capture",
+      "type": "assistant",
+      "seq": 2,
+      "timeCreated": "@NOW_MS@",
+      "timeUpdated": "@NOW_MS@",
+      "data": {
+        "time": { "created": "@NOW_MS@", "completed": "@NOW_MS@" },
+        "agent": "build",
+        "model": { "id": "synthetic/canary-model", "providerID": "synthetic" },
+        "finish": "stop",
+        "tokens": { "input": 12, "output": 4 },
+        "content": []
+      }
+    },
+    {
+      "id": "msg_canary_opencode_orch_1",
+      "sessionId": "ses_canary_orch_child",
+      "type": "user",
+      "seq": 1,
+      "timeCreated": "@NOW_MS@",
+      "timeUpdated": "@NOW_MS@",
+      "data": {
+        "time": { "created": "@NOW_MS@" },
+        "text": "CANARY-CAPTURE-OPENCODE-ORCH synthetic fake orchestrator prompt for the direct child session with a fake token ghp_CORPUSfakeCORPUSfakeCORPUSfake (never real data)"
+      }
+    },
+    {
+      "id": "msg_canary_opencode_orch_1_a",
+      "sessionId": "ses_canary_orch_child",
+      "type": "assistant",
+      "seq": 2,
+      "timeCreated": "@NOW_MS@",
+      "timeUpdated": "@NOW_MS@",
+      "data": {
+        "time": { "created": "@NOW_MS@", "completed": "@NOW_MS@" },
+        "agent": "orchestrator-subagent",
+        "model": { "id": "synthetic/canary-model", "providerID": "synthetic" },
+        "finish": "stop",
+        "tokens": { "input": 10, "output": 3 },
+        "content": []
+      }
+    }
+  ]
+}

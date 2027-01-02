@@ -1,0 +1,54 @@
+{
+  "description": "Synthetic Copilot CLI session-store seed (sessions/turns/session_files/assistant_usage_events plus session-state events.jsonl). Placeholders @REPO_ROOT@, @NOW_MS@ and @NOW_ISO@ are rewritten by build_capture_fixtures.py at runtime. Never real prompts or credentials.",
+  "session": {
+    "id": "canary-copilot-session",
+    "cwd": "@REPO_ROOT@",
+    "repository": "synthetic-canary-repository",
+    "hostType": "cli",
+    "branch": "main",
+    "summary": "Synthetic canary Copilot CLI session",
+    "createdAt": "@NOW_ISO@",
+    "updatedAt": "@NOW_ISO@"
+  },
+  "turns": [
+    {
+      "turnIndex": 0,
+      "userMessage": "CANARY-CAPTURE-COPILOTCLI synthetic fake Copilot CLI prompt with a fake provider key sk-CORPUSfakeCORPUSfake (never real data)",
+      "timestamp": "@NOW_ISO@",
+      "model": "synthetic/canary-model",
+      "reasoningEffort": "medium"
+    },
+    {
+      "turnIndex": 1,
+      "userMessage": "CANARY-CAPTURE-COPILOTCLI-SECOND synthetic fake second Copilot CLI prompt (never real data)",
+      "timestamp": "@NOW_ISO@",
+      "model": "synthetic/canary-model",
+      "reasoningEffort": "medium"
+    }
+  ],
+  "files": [
+    {
+      "filePath": "src/canary_synthetic_example.go",
+      "toolName": "edit",
+      "turnIndex": 0
+    }
+  ],
+  "events": [
+    { "type": "user.message", "data": { "turnId": "0" } },
+    {
+      "type": "assistant.message",
+      "data": {
+        "turnId": "0",
+        "reasoningText": "CANARY-CAPTURE-COPILOTCLI-REASONING synthetic fake reasoning tail line one."
+      }
+    },
+    { "type": "user.message", "data": { "turnId": "0" } },
+    {
+      "type": "assistant.message",
+      "data": {
+        "turnId": "0",
+        "reasoningText": "CANARY-CAPTURE-COPILOTCLI-REASONING-SECOND synthetic fake reasoning tail line two."
+      }
+    }
+  ]
+}

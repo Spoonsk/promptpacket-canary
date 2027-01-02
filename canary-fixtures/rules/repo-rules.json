@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "promptpacket-rules/0.1",
+  "rules": [
+    {
+      "id": "canary-rule-low-entropy-token",
+      "pattern": "CANARYRULE_[A-Za-z0-9]{12,}",
+      "type": "token"
+    }
+  ]
+}

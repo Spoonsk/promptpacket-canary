@@ -1,0 +1,1 @@
+synthetic-corrupt-opencode-database-not-a-sqlite-file (never real data)

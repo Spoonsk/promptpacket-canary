@@ -4,7 +4,7 @@
 # Copy this file to .github/workflows/promptpacket-pr-comment.yml and copy
 # upsert-pr-comment.py to .github/promptpacket/upsert-pr-comment.py (or
 # update PROMPTPACKET_COMMENT_SCRIPT below).
-# Upstream source: promptpacket examples/ (record the commit/tag you copied here: 7e47ee2c3e32dd92aefd59ec63eb68e1792c1bcf).
+# Upstream source: promptpacket examples/ (record the commit/tag you copied here: 723ba48ef194696c0a96c2c6a33a74649db1a2dd).
 # See examples/README.md for prerequisites, the copy-and-own contract, checking
 # for upstream example updates and manual test steps.
 

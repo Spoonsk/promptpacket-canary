@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "schemaVersion": "promptpacket-log/0.2",
+      "entryId": "canary-entry-long-reasoning",
+      "conversation": {
+        "source": "opencode",
+        "id": "ses_canary1"
+      },
+      "sequence": 1,
+      "timestamp": "2027-01-02T00:00:03.000Z",
+      "prompt": "CANARY-FIXTURE-LONG-REASONING-PROMPT synthetic fake prompt for display-limit assertions (never real data)",
+      "model": {
+        "name": "Synthetic Canary Model",
+        "version": "0.1",
+        "rawId": "synthetic/canary-model"
+      },
+      "reasoningTail": "CANARY-FIXTURE-LONG-REASONING-START synthetic fake reasoning start marker\nSynthetic fake reasoning line 001 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 002 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 003 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 004 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 005 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 006 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 007 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 008 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 009 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 010 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 011 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 012 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 013 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 014 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 015 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 016 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 017 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 018 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 019 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 020 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 021 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 022 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 023 for the canary long-reasoning display-limit fixture (never real data).\nSynthetic fake reasoning line 024 for the canary long-reasoning display-limit fixture (never real data).\nCANARY-FIXTURE-LONG-REASONING-END synthetic fake reasoning tail end marker (never real data)",
+      "promptOrigin": "human",
+      "timestampBasis": "prompt"
+    }
+  ]
+}

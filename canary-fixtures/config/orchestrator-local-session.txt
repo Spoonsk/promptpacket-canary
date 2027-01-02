@@ -1,0 +1,11 @@
+# Synthetic local per-clone exact-session config note for the orchestrator
+# opt-in capture fixture (never committed to a repository; local config only).
+#
+# Use this git config key when the committed orchestratorCaptureRules fixture
+# does not match the synthetic child session, or to exercise the local mirror:
+#
+#   git config --local --add promptpacket.captureOrchestratorSession opencode/ses_canary_orch_child
+#
+# The value mirrors the committed rule in orchestrator-opt-in.promptpacket.json
+# and matches the synthetic direct-child OpenCode session in
+# capture/opencode/seed.json (sessionId "ses_canary_orch_child").
