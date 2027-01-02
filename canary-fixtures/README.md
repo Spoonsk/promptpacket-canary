@@ -90,6 +90,86 @@ real session transcripts or real provider keys.
   uses it to prove the fixture stays inert data through the CLI read/render
   path; never weaken the canonical adversarial tests.
 
+## CLI feature matrix usage (issue #102)
+
+[`canary/cli_matrix.py`](../cli_matrix.py) is the live offline consumer of this
+whole tree. It runs the built binary against throwaway repositories and local
+bare remotes inside one temporary directory (no network, no secrets):
+
+```bash
+go build -trimpath -o dist/promptpacket ./cmd/promptpacket
+PROMPTPACKET_BIN=dist/promptpacket python3 canary/cli_matrix.py
+```
+
+Exact command/usage details the matrix relies on (all documented product
+commands, no fixture-specific product behavior):
+
+- **Capture providers:** materialise with
+  `python3 canary/fixtures/capture/build_capture_fixtures.py --out <dir> --repo-root <temp-repo>`
+  (runtime `@NOW_ISO@`/`@NOW_MS@`; never fixed timestamps). Point
+  `OPENCODE_DB` at `<dir>/opencode/opencode.db`, and set local git config
+  `promptpacket.copilotcliUserDataDir` to `<dir>/copilot-cli` and
+  `promptpacket.claudecodeUserDataDir` to `<dir>/claudecode`, then run
+  `promptpacket capture --json` (entries land in
+  `<common-git-dir>/promptpacket/pending.json`). Malformed cases: copy
+  `capture/opencode/malformed.txt` over `opencode.db`; copy the
+  `copilot-cli/` tree and replace
+  `session-state/<id>/events.jsonl` with `capture/copilot-cli/malformed-events.jsonl`;
+  point `promptpacket.claudecodeUserDataDir` at the builder's
+  `claudecode-malformed/` tree. All are safe/fail-loud warnings (exit 0) with
+  zero raw prompt/secret output.
+- **Orchestrator opt-in:** copy
+  `config/orchestrator-opt-in.promptpacket.json` to `.promptpacket.json` before
+  `promptpacket init --no-review-skill --accept-public-repo <basename>`; the
+  alternate local rule path is
+  `git config --local --add promptpacket.captureOrchestratorSession opencode/ses_canary_orch_child`
+  with `settings.orchestratorPromptCapture: true`. With no opt-in, default
+  capture/hook attach excludes the direct child with a count plus
+  `source/id` warning only.
+- **Rules / corpus:** no separate `rules validate` subcommand exists; the
+  documented `promptpacket rules test rules/repo-rules.json rules/rules-samples.txt --json`
+  parses/validates the rules file and exercises samples. Copy `rules/repo-rules.json`
+  to `.promptpacket-rules.json` (committed in a temp repo) for
+  `promptpacket rules test --corpus rules/corpus-pass.json` (exit 0) and
+  `rules/corpus-fail.json` (exit 1). An invalid rules file fails `rules test`
+  naming the rule id/reason only.
+- **Org policy fixture (offline local repo/file):** copy `rules/org-policy.json`
+  unchanged as `rules/org-policy.json` in a temporary git repo, commit it, and
+  use the documented pointer form in `.promptpacket.json`:
+  ```json
+  {
+    "orgPolicy": {
+      "source": "file:///.../policy-fixture-repo",
+      "path": "rules/org-policy.json",
+      "commit": "<full 40-hex commit SHA of that temp repo HEAD>",
+      "sha256": "sha256:<sha256 of the exact org-policy.json bytes>"
+    }
+  }
+  ```
+  (`source` may be a local path or `file://` URI to the temp repo; no network).
+  `promptpacket init --no-review-skill --accept-public-repo <basename>` fetches
+  and caches it under `<common-git-dir>/promptpacket/org-policy.{json,meta.json}`;
+  `promptpacket config --json` then reports `orchestratorPromptCapture`
+  forced/locked false with `orgPolicy.inForce: true`, and in-bound repo
+  `reasoningTailLength` (e.g. 500 within min 180/max 2000) applies with its
+  policy constraint; explicit repo or machine `orchestratorPromptCapture: true`
+  or out-of-range `reasoningTailLength` fails loud naming the setting (exit 1,
+  value-free). This policy fixture stays in the public fixture tree (it is not
+  moved to the private org-rules repo).
+- **Review-table display limits:** attach `notes/long-reasoning.json` as a
+  `refs/notes/promptpacket` note and drive
+  `review-table --table-only [--view list]` with
+  `PROMPTPACKET_TABLE_REASONING_TAIL_FLOOR`, `_CEILING`, `_SCALE` and
+  `PROMPTPACKET_LIST_REASONING_TAIL_LENGTH` (defaults truncate the start marker
+  and keep the end marker; invalid values exit 2 value-free).
+
+Because this README lives inside the mirrored fixture tree, changing it changes
+the expected `canary-fixtures/` mirror content: refresh both canary targets'
+mirror (and pinned binaries/recorded commit headers as applicable) before the
+next live `Canary` workflow run; the tree drift preflight will otherwise
+report `STALE CANARY TARGET` for the changed README. The synthetic fixture data
+files themselves are unchanged by #102.
+
 ## Verification
 
 `canary/fixtures_test.go` (run by `go test ./canary`) checks that every
