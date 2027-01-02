@@ -2,7 +2,7 @@
 
 Public synthetic-only canary/test repository for the copy-and-own **GitHub
 Actions** example pipeline from `Spoonsk/promptpacket` (`examples/github-actions/`,
-copied from upstream main `23c816d0a8e93ec1bd3ac80dc15a2527628acded`).
+copied from upstream main `7e47ee2c3e32dd92aefd59ec63eb68e1792c1bcf`).
 
 The repository started private, but GitHub Actions on private repositories was
 blocked by account billing; it was switched to public because it contains only
@@ -12,9 +12,13 @@ synthetic redacted data and no real prompts or credentials.
   `.github/promptpacket/upsert-pr-comment.py` are copies of the example files,
   adapted only for the provisioned Linux binary path (`PROMPTPACKET_BIN:
   bin/promptpacket`) and upstream-source header note.
-- `bin/promptpacket` is a Linux/amd64 static build of the cli at `23c816d0a8e93ec1bd3ac80dc15a2527628acded`.
+- `bin/promptpacket` is a Linux/amd64 static build of the cli at `7e47ee2c3e32dd92aefd59ec63eb68e1792c1bcf`.
 - All test commits and `refs/notes/promptpacket` notes contain synthetic,
   already-redacted entries only. Never add real prompts or credentials here.
+
+Refreshed 2027-01-01 (issue #96): workflow and helper copies plus the
+Linux/amd64 static `bin/promptpacket` binary were refreshed from upstream main
+`7e47ee2c3e32dd92aefd59ec63eb68e1792c1bcf` (target copies use the adapted `--table-only` example pipeline).
 
 ## Verified live runs (2026-12-27)
 

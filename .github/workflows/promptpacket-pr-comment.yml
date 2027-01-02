@@ -4,7 +4,7 @@
 # Copy this file to .github/workflows/promptpacket-pr-comment.yml and copy
 # upsert-pr-comment.py to .github/promptpacket/upsert-pr-comment.py (or
 # update PROMPTPACKET_COMMENT_SCRIPT below).
-# Upstream source: promptpacket examples/ (record the commit/tag you copied here: 23c816d0a8e93ec1bd3ac80dc15a2527628acded).
+# Upstream source: promptpacket examples/ (record the commit/tag you copied here: 7e47ee2c3e32dd92aefd59ec63eb68e1792c1bcf).
 # See examples/README.md for prerequisites, the copy-and-own contract, checking
 # for upstream example updates and manual test steps.
 
@@ -28,6 +28,20 @@ jobs:
     env:
       PROMPTPACKET_BIN: bin/promptpacket
       PROMPTPACKET_COMMENT_SCRIPT: .github/promptpacket/upsert-pr-comment.py
+      # Prompt/model section layout: "table" (default, one row per prompt) or
+      # "list" (narrow-screen-friendly label/value blocks). Any other value
+      # fails the render step.
+      PROMPTPACKET_VIEW: table
+    # Optional reasoning-tail display limits are pipeline environment variables
+    # read by `promptpacket review-table` at render time (not repo/org config
+    # settings; unset/empty values use defaults; CLI validates them loudly):
+    #   PROMPTPACKET_TABLE_REASONING_TAIL_FLOOR   default 180 (integer 1..10000)
+    #   PROMPTPACKET_TABLE_REASONING_TAIL_CEILING default 1000 (integer 1..10000,
+    #                                             must be >= floor)
+    #   PROMPTPACKET_TABLE_REASONING_TAIL_SCALE   default 100 (integer 0..100;
+    #                                             0 or floor == ceiling = fixed)
+    #   PROMPTPACKET_LIST_REASONING_TAIL_LENGTH   default 500 (integer 1..10000)
+    # Set them in the job env block or leave unset for the defaults.
     steps:
       - name: Check out full history
         uses: actions/checkout@v7
@@ -87,7 +101,7 @@ jobs:
           echo "PR commit range: $range"
           echo "PR_RANGE=$range" >> "$GITHUB_ENV"
 
-      - name: Render prompt/model review table
+      - name: Render prompt/model review section
         shell: bash
         run: |
           set -euo pipefail
@@ -95,12 +109,28 @@ jobs:
           work="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/promptpacket-pr-comment"
           mkdir -p "$work"
 
+          # PROMPTPACKET_VIEW selects the prompt/model section layout: "table"
+          # (default) or "list". Reject anything else loudly.
+          view="${PROMPTPACKET_VIEW:-table}"
+          case "$view" in
+            table|list) ;;
+            *)
+              echo "::error::PROMPTPACKET_VIEW must be 'table' or 'list' (got '$view')."
+              exit 1
+              ;;
+          esac
+
           # extract reports log state (present | empty | missing) as deterministic JSON.
           "$bin" extract "$PR_RANGE" > "$work/extract.json"
-          # review-table reads the same log. No acceptance criteria or verdict
-          # flags are passed: pipelines never invent criteria and the review is
-          # advisory only. Findings identify type/location and never quote secrets.
-          "$bin" review-table "$PR_RANGE" > "$work/body.md"
+          # --table-only keeps the pipeline comment to the log state and the
+          # prompt/model section (table or list view): pipelines never invent
+          # criteria or verdicts, and the interactive review adds
+          # criteria/findings/verdict separately. Optional
+          # PROMPTPACKET_TABLE_REASONING_TAIL_FLOOR/CEILING/SCALE and
+          # PROMPTPACKET_LIST_REASONING_TAIL_LENGTH env vars are inherited and
+          # applied by review-table (defaults 180/1000/100 and 500; invalid
+          # values fail loud).
+          "$bin" review-table --table-only --view "$view" "$PR_RANGE" > "$work/body.md"
           echo "PROMPTPACKET_WORK=$work" >> "$GITHUB_ENV"
 
       - name: Create or update the single PR comment
