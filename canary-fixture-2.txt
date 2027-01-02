@@ -1,0 +1,1 @@
+Synthetic fake canary second-commit fixture for promptpacket integration testing (never real data).
